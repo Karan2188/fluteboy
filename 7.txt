@@ -1,0 +1,73 @@
+-- =========================================
+-- 7. Create Table Emp1
+-- =========================================
+
+CREATE TABLE Emp1 (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50),
+    salary DECIMAL(10,2)
+);
+
+-- =========================================
+-- Insert Records into Emp1
+-- =========================================
+
+INSERT INTO Emp1 VALUES
+(101, 'Rahul', 25000),
+(102, 'Priya', 30000),
+(103, 'Amit', 28000),
+(104, 'Sneha', 35000),
+(105, 'Karan', 27000);
+
+-- =========================================
+-- Create PL/SQL Procedure using
+-- Explicit Cursor
+-- =========================================
+
+DELIMITER $$
+
+CREATE PROCEDURE Display_Employee()
+BEGIN
+
+    DECLARE v_emp_id INT;
+    DECLARE v_emp_name VARCHAR(50);
+    DECLARE v_salary DECIMAL(10,2);
+    DECLARE done INT DEFAULT 0;
+
+    -- Explicit Cursor
+    DECLARE emp_cursor CURSOR FOR
+    SELECT emp_id, emp_name, salary
+    FROM Emp1;
+
+    -- Handler for end of rows
+    DECLARE CONTINUE HANDLER
+    FOR NOT FOUND SET done = 1;
+
+    OPEN emp_cursor;
+
+    read_loop: LOOP
+
+        FETCH emp_cursor
+        INTO v_emp_id, v_emp_name, v_salary;
+
+        IF done = 1 THEN
+            LEAVE read_loop;
+        END IF;
+
+        SELECT v_emp_id AS Emp_ID,
+               v_emp_name AS Emp_Name,
+               v_salary AS Salary;
+
+    END LOOP;
+
+    CLOSE emp_cursor;
+
+END $$
+
+DELIMITER ;
+
+-- =========================================
+-- Execute Procedure
+-- =========================================
+
+CALL Display_Employee();

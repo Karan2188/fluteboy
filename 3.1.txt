@@ -1,0 +1,87 @@
+Create Tables
+1. Department Table
+CREATE TABLE Department (
+    Dept_ID INT PRIMARY KEY,
+    Dept_Name VARCHAR(50) NOT NULL
+);
+
+2. Employee Table
+CREATE TABLE Employee (
+    emp_id INT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    department VARCHAR(50),
+    salary DECIMAL(10,2)
+);
+
+3. Student Table
+CREATE TABLE Student (
+    Student_ID INT PRIMARY KEY,
+    Student_Name VARCHAR(50) NOT NULL,
+    Email VARCHAR(100),
+    Age INT,
+    Marks INT
+);
+
+1. Insert At Least 5 Records in All Tables
+
+INSERT INTO Department VALUES
+(101, 'Computer'),
+(102, 'Mechanical'),
+(103, 'Civil'),
+(104, 'Electrical'),
+(105, 'Electronics');
+
+
+INSERT INTO Employee VALUES
+(1, 'Ramesh', 'Computer', 6000),
+(2, 'Suresh', 'Mechanical', 4500),
+(3, 'Mahesh', 'Civil', 7000),
+(4, 'Kamal', 'Electrical', 5200),
+(5, 'Aman', 'Electronics', 4800);
+
+INSERT INTO Student VALUES
+(1, 'Rahul', 'rahul@gmail.com', 20, 45),
+(2, 'Amit', 'amit@gmail.com', 21, 78),
+(3, 'Sneha', 'sneha@gmail.com', 22, 30),
+(4, 'Pooja', 'pooja@gmail.com', 20, 88),
+(5, 'Kiran', 'kiran@gmail.com', 23, 50);
+
+2. Retrieve All Records From Student Table Where Marks <= 50
+SELECT * 
+FROM Student
+WHERE Marks <= 50;
+
+3. Display All Records Sorted by Dept_ID in Descending Order
+SELECT * 
+FROM Department
+ORDER BY Dept_ID DESC;
+
+4. Update Salary of All Employees by Increasing it by 2000
+UPDATE Employee
+SET salary = salary + 2000;
+
+select * from Employee;
+
+5. Find Distinct Ages of Students Having Marks Less Than Average Marks
+SELECT DISTINCT Age
+FROM Student
+WHERE Marks < (
+    SELECT AVG(Marks)
+    FROM Student
+);
+
+
+6. Display All Records From Employee Table Where Name Has 'm' at Third Position
+SELECT *
+FROM Employee
+WHERE name LIKE '__m%';
+
+
+7. Fetch emp_id, name and salary Where Salary > 5000
+SELECT emp_id, name, salary
+FROM Employee
+WHERE salary > 5000;
+
+
+
+
